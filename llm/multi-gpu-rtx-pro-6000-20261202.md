@@ -54,7 +54,7 @@ Random-word text is easy to predict, so speculative decoding may accept more dra
 | 8,192 | 16 | 246 | 5.1 s | 27 | 96 / 96 |
 | 8,192 | 64 | 274 | 13.6 s | 6 | 384 / 384 |
 
-All 1,056 measured requests succeeded per model, excluding calibration and warmup. The attached data contain round-level summaries, not individual request traces.
+The accompanying benchmark write-up reports **1,152 requests per model, with zero failures**. The round-level files linked below account for **1,056 successful measured requests per model**, excluding calibration and warmup. Those files do not account for the difference, and do not include individual request traces.
 
 ## Reading the numbers
 
