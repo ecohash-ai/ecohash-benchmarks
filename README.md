@@ -11,7 +11,7 @@
 
 # EcoHash Benchmarks
 
-Open performance benchmarks for the open models served on [EcoHash](https://ecohash.com?utm_source=github&utm_medium=referral&utm_campaign=devrel&utm_content=benchmarks-readme-intro), an OpenAI-compatible inference API. All EcoHash numbers are measured on a single NVIDIA RTX PRO 6000 (Blackwell, 96 GB).
+Open performance benchmarks for the open models served on [EcoHash](https://ecohash.com?utm_source=github&utm_medium=referral&utm_campaign=devrel&utm_content=benchmarks-readme-intro), an OpenAI-compatible inference API. EcoHash measurements use NVIDIA RTX PRO 6000 GPUs (Blackwell, 96 GB); each section states the GPU count and request path.
 
 <p align="center">
   <img src="assets/stt-wer-vs-rtfx.png" alt="Speech-to-text: WER vs RTFx" width="49%">
@@ -20,7 +20,7 @@ Open performance benchmarks for the open models served on [EcoHash](https://ecoh
 
 ## Methodology
 
-The same open model gives different numbers depending on who serves it and how it is measured. Every table lists a **Source** column, and **EcoHash rows (in bold) are our own measurements** on a single RTX PRO 6000, end-to-end through `https://api.ecohash.com/v1`.
+The same open model gives different numbers depending on who serves it and how it is measured. Every table lists a **Source** column, and **EcoHash rows (in bold) are our own measurements**. The original single-card API tables use the public API; the new multi-GPU Flash test drives the serving engine locally on the same instance.
 
 - **Speech** (2026-07): STT reports WER on LibriSpeech test-clean and RTFx as peak aggregate throughput under concurrency; TTS reports TTFA (time to first audio). Audio metrics include network.
 - **Image** (2026-07): 1024×1024, each model at its design step count; latency per image, time per step, and images per minute.
@@ -182,6 +182,8 @@ Same open model, different providers, EcoHash in purple. It has the lowest time 
 <p align="center"><sub>Llama-3.1-8B peers from Artificial Analysis · Qwen3.8-27B peers from OpenRouter (2026-08); blended price = (3×input + 1×output) / 4</sub></p>
 
 Full data: [llm/llm.csv](llm/llm.csv), [llm/llama8b-providers.csv](llm/llama8b-providers.csv), [llm/qwen38-providers.csv](llm/qwen38-providers.csv).
+
+Models too large for one card are measured separately: [Qwen3.8 Flash Next on 4 cards and DeepSeek V4 Flash Vision on 8](llm/multi-gpu-rtx-pro-6000-20261202.md), with the load script and raw results.
 
 ## Reproduce
 

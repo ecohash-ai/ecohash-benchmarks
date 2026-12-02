@@ -1,0 +1,10 @@
+model qwen3.8-flash-next words/token 0.682
+{"input_target": 1024, "concurrency": 1, "output_tps_aggregate_median": 195.47, "ttft_ms_p50_median": 102.0, "per_stream_decode_tps_median": 208.23, "ok": 24, "requests": 24}
+{"input_target": 1024, "concurrency": 4, "output_tps_aggregate_median": 459.82, "ttft_ms_p50_median": 165.9, "per_stream_decode_tps_median": 133.32, "ok": 24, "requests": 24}
+{"input_target": 1024, "concurrency": 16, "output_tps_aggregate_median": 996.44, "ttft_ms_p50_median": 330.0, "per_stream_decode_tps_median": 76.63, "ok": 96, "requests": 96}
+{"input_target": 1024, "concurrency": 64, "output_tps_aggregate_median": 1659.21, "ttft_ms_p50_median": 753.7, "per_stream_decode_tps_median": 32.53, "ok": 384, "requests": 384}
+{"input_target": 8192, "concurrency": 1, "output_tps_aggregate_median": 150.32, "ttft_ms_p50_median": 547.9, "per_stream_decode_tps_median": 223.53, "ok": 24, "requests": 24}
+{"input_target": 8192, "concurrency": 4, "output_tps_aggregate_median": 255.0, "ttft_ms_p50_median": 1106.0, "per_stream_decode_tps_median": 97.06, "ok": 24, "requests": 24}
+{"input_target": 8192, "concurrency": 16, "output_tps_aggregate_median": 353.35, "ttft_ms_p50_median": 1678.3, "per_stream_decode_tps_median": 32.73, "ok": 96, "requests": 96}
+{"input_target": 8192, "concurrency": 64, "output_tps_aggregate_median": 407.37, "ttft_ms_p50_median": 4824.6, "per_stream_decode_tps_median": 8.07, "ok": 384, "requests": 384}
+DONE
