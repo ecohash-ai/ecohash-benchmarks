@@ -91,6 +91,8 @@ Full data: [speech/tts.csv](speech/tts.csv).
 
 ## Image generation
 
+[Ming-Image-0.2-Design on one RTX PRO 6000](image/ming-image-0.2-design/) contains the BF16 warm-run results for 1024 × 1024 and 2048 × 2048, per-request records, and the one-click template setup. The older measurements below use end-to-end timings.
+
 Measured on one RTX PRO 6000, end-to-end, 1024×1024. Each model runs at its design step count. Qwen-Image-2.1 measured 2026-09, the rest 2026-07.
 
 | Model | Params | Steps | Latency / image | Time / step | Images / min | Price / image |
