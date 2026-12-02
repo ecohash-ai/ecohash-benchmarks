@@ -1,0 +1,17 @@
+{
+  "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+  "gpu_capacity_mib": 97250,
+  "torch": "2.11.0+cu128",
+  "cuda": "12.8",
+  "dtype": "bfloat16",
+  "attention": "eager",
+  "steps": 12,
+  "cfg": 1.0,
+  "load_seconds": 11.344,
+  "load_peak_allocated_mib": 47518.9,
+  "load_peak_reserved_mib": 48072.0,
+  "prompt": "A red apple on a weathered wooden table, soft window light, photorealistic.",
+  "prompt_sha256": "94cc9e23d4dc819ac4d41fa73bc724e7d83181168df9f3fa2f608ba356f6beb7",
+  "warmups_per_size": 2,
+  "planned_measured_requests_per_size": 12
+}
