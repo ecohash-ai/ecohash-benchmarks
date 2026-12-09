@@ -1,0 +1,150 @@
+(EngineCore pid=1956) ERROR 12-09 13:03:43 [core.py:1834]     output = flash_attn_varlen_func(
+(EngineCore pid=1956) ERROR 12-09 13:03:43 [core.py:1834]              ^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=1956) ERROR 12-09 13:03:43 [core.py:1834]   File "/workspace/q4/.venv/lib/python3.12/site-packages/vllm/vllm_flash_attn/flash_attn_interface.py", line 380, in flash_attn_varlen_func
+(EngineCore pid=1956) ERROR 12-09 13:03:43 [core.py:1834]     out, softmax_lse = torch.ops._vllm_fa2_C.varlen_fwd(
+(EngineCore pid=1956) ERROR 12-09 13:03:43 [core.py:1834]                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=1956) ERROR 12-09 13:03:43 [core.py:1834]   File "/workspace/q4/.venv/lib/python3.12/site-packages/torch/_ops.py", line 1350, in __call__
+(EngineCore pid=1956) ERROR 12-09 13:03:43 [core.py:1834]     return self._op(*args, **kwargs)
+(EngineCore pid=1956) ERROR 12-09 13:03:43 [core.py:1834]            ^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=1956) ERROR 12-09 13:03:43 [core.py:1834] RuntimeError: CUDA error: the provided PTX was compiled with an unsupported toolchain.
+(EngineCore pid=1956) ERROR 12-09 13:03:43 [core.py:1834] Search for `cudaErrorUnsupportedPtxVersion' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+(EngineCore pid=1956) ERROR 12-09 13:03:43 [core.py:1834] 
+Process EngineCore:
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/multiprocessing/process.py", line 314, in _bootstrap
+    self.run()
+  File "/usr/lib/python3.12/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+  File "/workspace/q4/.venv/lib/python3.12/site-packages/vllm/v1/engine/core.py", line 1838, in run_engine_core
+    raise e
+  File "/workspace/q4/.venv/lib/python3.12/site-packages/vllm/v1/engine/core.py", line 1805, in run_engine_core
+    engine_core = EngineCoreProc(*args, engine_index=dp_rank, **kwargs)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/q4/.venv/lib/python3.12/site-packages/vllm/tracing/otel.py", line 172, in sync_wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/q4/.venv/lib/python3.12/site-packages/vllm/v1/engine/core.py", line 1468, in __init__
+    super().__init__(
+  File "/workspace/q4/.venv/lib/python3.12/site-packages/vllm/v1/engine/core.py", line 187, in __init__
+    kv_cache_config = self._initialize_kv_caches(vllm_config)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/q4/.venv/lib/python3.12/site-packages/vllm/tracing/otel.py", line 172, in sync_wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/q4/.venv/lib/python3.12/site-packages/vllm/v1/engine/core.py", line 348, in _initialize_kv_caches
+    available_gpu_memory = self.model_executor.determine_available_memory()
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/q4/.venv/lib/python3.12/site-packages/vllm/v1/executor/abstract.py", line 196, in determine_available_memory
+    return self.collective_rpc("determine_available_memory")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/q4/.venv/lib/python3.12/site-packages/vllm/v1/executor/uniproc_executor.py", line 100, in collective_rpc
+    result = run_method(self.driver_worker, method, args, kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/q4/.venv/lib/python3.12/site-packages/vllm/v1/serial_utils.py", line 508, in run_method
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/q4/.venv/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/q4/.venv/lib/python3.12/site-packages/vllm/v1/worker/gpu_worker.py", line 783, in determine_available_memory
+    self.model_runner.profile_run(randomize_inputs=self.randomize_dummy_inputs)
+  File "/workspace/q4/.venv/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/q4/.venv/lib/python3.12/site-packages/vllm/v1/worker/gpu/model_runner.py", line 1108, in profile_run
+    self.model_state.encoder_runner.profile_encoder_cache(
+  File "/workspace/q4/.venv/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/q4/.venv/lib/python3.12/site-packages/vllm/v1/worker/gpu/mm/encoder_runner.py", line 162, in profile_encoder_cache
+    dummy_encoder_outputs = self.execute_mm_encoder(dummy_mm_inputs)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/q4/.venv/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/q4/.venv/lib/python3.12/site-packages/vllm/v1/worker/gpu/mm/encoder_runner.py", line 206, in execute_mm_encoder
+    else self.model.embed_multimodal(**mm_kwargs_batch)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/q4/.venv/lib/python3.12/site-packages/vllm/model_executor/models/qwen3_vl.py", line 2856, in embed_multimodal
+    image_embeddings = self._process_image_input(multimodal_input)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/q4/.venv/lib/python3.12/site-packages/vllm/model_executor/models/qwen3_vl.py", line 2272, in _process_image_input
+    image_embeds = self.visual(pixel_values, grid_thw=grid_thw)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/q4/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/q4/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/q4/.venv/lib/python3.12/site-packages/vllm/model_executor/models/qwen3_vl.py", line 896, in forward
+    hidden_states = blk(
+                    ^^^^
+  File "/workspace/q4/.venv/lib/python3.12/site-packages/vllm/compilation/decorators.py", line 534, in __call__
+    return self.forward(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/q4/.venv/lib/python3.12/site-packages/vllm/model_executor/models/qwen3_vl.py", line 506, in forward
+    x = x + self.attn(
+            ^^^^^^^^^^
+  File "/workspace/q4/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/q4/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/q4/.venv/lib/python3.12/site-packages/vllm/model_executor/models/qwen2_5_vl.py", line 412, in forward
+    context_layer = self.attn(
+                    ^^^^^^^^^^
+  File "/workspace/q4/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/q4/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/q4/.venv/lib/python3.12/site-packages/vllm/model_executor/custom_op.py", line 134, in forward
+    return self._forward_method(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/q4/.venv/lib/python3.12/site-packages/vllm/model_executor/layers/attention/mm_encoder_attention.py", line 910, in forward_cuda
+    return self._forward_fa(query, key, value, cu_seqlens, max_seqlen)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/q4/.venv/lib/python3.12/site-packages/vllm/model_executor/layers/attention/mm_encoder_attention.py", line 686, in _forward_fa
+    output = vit_flash_attn_wrapper(
+             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/q4/.venv/lib/python3.12/site-packages/vllm/v1/attention/ops/vit_attn_wrappers.py", line 124, in vit_flash_attn_wrapper
+    return torch.ops.vllm.flash_attn_maxseqlen_wrapper(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/q4/.venv/lib/python3.12/site-packages/torch/_ops.py", line 1350, in __call__
+    return self._op(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/q4/.venv/lib/python3.12/site-packages/vllm/v1/attention/ops/vit_attn_wrappers.py", line 73, in flash_attn_maxseqlen_wrapper
+    output = flash_attn_varlen_func(
+             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/q4/.venv/lib/python3.12/site-packages/vllm/vllm_flash_attn/flash_attn_interface.py", line 380, in flash_attn_varlen_func
+    out, softmax_lse = torch.ops._vllm_fa2_C.varlen_fwd(
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/q4/.venv/lib/python3.12/site-packages/torch/_ops.py", line 1350, in __call__
+    return self._op(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: CUDA error: the provided PTX was compiled with an unsupported toolchain.
+Search for `cudaErrorUnsupportedPtxVersion' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+
+Traceback (most recent call last):
+  File "/workspace/q4/.venv/bin/vllm", line 10, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/workspace/q4/.venv/lib/python3.12/site-packages/vllm/entrypoints/cli/main.py", line 117, in main
+    args.dispatch_function(args)
+  File "/workspace/q4/.venv/lib/python3.12/site-packages/vllm/entrypoints/cli/serve.py", line 153, in cmd
+    run_multi_api_server(args)
+  File "/workspace/q4/.venv/lib/python3.12/site-packages/vllm/entrypoints/cli/serve.py", line 358, in run_multi_api_server
+    with launch_core_engines(
+  File "/usr/lib/python3.12/contextlib.py", line 144, in __exit__
+    next(self.gen)
+  File "/workspace/q4/.venv/lib/python3.12/site-packages/vllm/v1/engine/utils.py", line 1427, in launch_core_engines
+    wait_for_engine_startup(
+  File "/workspace/q4/.venv/lib/python3.12/site-packages/vllm/v1/engine/utils.py", line 1511, in wait_for_engine_startup
+    raise RuntimeError(
+RuntimeError: Engine core initialization failed. See root cause above. Failed core proc(s): {}
+[0;36m(RustFrontend pid=2017)[0m [32mINFO[0m [90m12-09 13:03:44[0m [90m[cmd/src/main.rs:77][0m received shutdown signal (SIGTERM), shutting down...
+[0;36m(RustFrontend pid=2017)[0m [33mWARNING[0m [90m12-09 13:03:44[0m  Could not delete unix socket at /tmp/40a06144-0fa2-4f83-b59b-6b4ae720f9d6: background task failed
+(MainProcess pid=1001) INFO 12-09 13:03:44 [utils.py:744] [shutdown] Process manager: send sigterm to process EngineCore
