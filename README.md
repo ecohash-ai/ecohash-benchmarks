@@ -185,6 +185,8 @@ Same open model, different providers, EcoHash in purple. It has the lowest time 
 
 Full data: [llm/llm.csv](llm/llm.csv), [llm/llama8b-providers.csv](llm/llama8b-providers.csv), [llm/qwen38-providers.csv](llm/qwen38-providers.csv).
 
+Qwen4-35B-A3B, the first open-weight Qwen4 model, has its own report: [FP8 on one card with the full 1M-token context](llm/qwen4-35b-a3b-rtx-pro-6000-20261209.md), about 259 tok/s on one stream and 3,225 tok/s at 128 concurrent.
+
 Models too large for one card are measured separately: [Qwen3.8 Flash Next on 4 cards and DeepSeek V4 Flash Vision on 8](llm/multi-gpu-rtx-pro-6000-20261202.md), with the load script and raw results.
 
 ## Reproduce
